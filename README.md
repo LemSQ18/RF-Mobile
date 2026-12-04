@@ -1,6 +1,12 @@
-# RF Auto Spa POS — Android APK
+# RF Auto Spa POS — Android APK (v1.1)
 
-This folder compiles `rf_android_ui.html` into an installable Android `.apk` using **GitHub Actions** (no Android Studio needed on your PC).
+This folder compiles `app/src/main/assets/rf_android_ui.html` into an installable Android `.apk` using **GitHub Actions** (no Android Studio needed on your PC).
+
+## What's Included in v1.1
+
+- **Latest POS UI (`rf_android_ui.html`)**: Includes Basic Wash, IGC Spray Wax, Soft99 Polish, Motorcycles (`Regular` & `Big Bike` with Rupes Wax and Graphene Coating), Decon Wash packages, Premium Auto Detailing (`Exterior`, `Interior`, `Full`, `Graphene Coating`), and Other Services (`Bac to Zero`, `Glass Acid Rain Removal`, `Headlight Polish`, `Asphalt Removal`, `Black Trim Restoration`, `Engine Wash`).
+- **Camera & Gallery Proof Picker**: Upgraded Android WebView file chooser supports direct camera capture or gallery selection for GCash payment proof photos.
+- **Sync & Summary Fixes**: Syncs split-map detailing pricing from PC and keeps local ticket edits reflected immediately in Shift Summary.
 
 ## How to Build & Install on Your Phone
 
