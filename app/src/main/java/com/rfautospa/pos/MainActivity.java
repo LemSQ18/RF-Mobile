@@ -2,7 +2,9 @@ package com.rfautospa.pos;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -13,7 +15,9 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
 
+    private static final int FILE_CHOOSER_REQ = 1001;
     private WebView webView;
+    private ValueCallback<Uri[]> filePathCallback;
 
     @SuppressLint({"SetJavaScriptEnabled", "Deprecation"})
     @Override
@@ -37,7 +41,36 @@ public class MainActivity extends Activity {
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
 
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(
+                    WebView view,
+                    ValueCallback<Uri[]> callback,
+                    FileChooserParams params
+            ) {
+                if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                    filePathCallback = null;
+                }
+                filePathCallback = callback;
+                Intent intent;
+                try {
+                    intent = params.createIntent();
+                } catch (Exception e) {
+                    intent = new Intent(Intent.ACTION_GET_CONTENT);
+                    intent.addCategory(Intent.CATEGORY_OPENABLE);
+                    intent.setType("image/*");
+                }
+                try {
+                    startActivityForResult(intent, FILE_CHOOSER_REQ);
+                } catch (Exception e) {
+                    filePathCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
+
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -50,6 +83,19 @@ public class MainActivity extends Activity {
         } else {
             webView.loadUrl("file:///android_asset/rf_android_ui.html");
         }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == FILE_CHOOSER_REQ) {
+            if (filePathCallback != null) {
+                Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+                filePathCallback.onReceiveValue(results);
+                filePathCallback = null;
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     @Override
@@ -68,6 +114,10 @@ public class MainActivity extends Activity {
             return;
         }
         String js = "(function(){"
+            + "var pzm=document.getElementById('proofZoomModal');"
+            + "if(pzm&&pzm.style.display==='flex'){closeProofZoom();return 'handled';}"
+            + "var gcm=document.getElementById('gcashModal');"
+            + "if(gcm&&gcm.style.display==='flex'){closeGcashModal();return 'handled';}"
             + "var rm=document.getElementById('receiptModal');"
             + "if(rm&&rm.style.display==='flex'){closeReceipt();return 'handled';}"
             + "var em=document.getElementById('endShiftModal');"
