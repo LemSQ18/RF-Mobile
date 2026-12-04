@@ -247,9 +247,17 @@
       <div class="cardbody" id="pkgList"></div>
     </div>
 
+    <div class="card" id="detailingCard">
+      <div class="cardhdr">
+        <span class="cardtitle disp">03. PREMIUM AUTO DETAILING</span>
+        <span class="cardsub" id="hdrDetVeh">Select vehicle</span>
+      </div>
+      <div class="cardbody" id="detailingList"></div>
+    </div>
+
     <div class="card" id="otherCard">
       <div class="cardhdr">
-        <span class="cardtitle disp">03. OTHER SERVICES</span>
+        <span class="cardtitle disp">04. OTHER SERVICES</span>
         <span class="cardsub">Fixed menu rates</span>
       </div>
       <div class="cardbody" id="otherList"></div>
@@ -501,7 +509,7 @@
   </button>
   <button id="bnPos" onclick="setTab('pos')">
     <svg style="width:17px;height:17px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-    <span>POS</span>
+    <span>Services</span>
   </button>
   <button id="bnSum" onclick="setTab('summary')">
     <svg style="width:17px;height:17px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
@@ -511,8 +519,8 @@
 
 <script>
 var EMPLOYEES = ["Kenneth Dimagiba","Kyle Irving","Jewel Fornillas","Daniel Reyes","Archie Santos"];
-var VEHICLES = [{"id":"hatchback","label":"Hatchback","examples":"Wigo, Brio, Mirage","basic":180,"igc":200,"soft99":450},{"id":"sedan","label":"Sedan","examples":"Vios, City, Civic","basic":200,"igc":220,"soft99":550},{"id":"crossover","label":"Crossover","examples":"Raize, HRV, Territory","basic":225,"igc":250,"soft99":585},{"id":"mid_suv","label":"Mid-Sized SUV","examples":"CR-V, RAV4, Tucson","basic":250,"igc":290,"soft99":640},{"id":"suv","label":"SUV","examples":"Fortuner, Montero, Everest","basic":280,"igc":350,"soft99":720},{"id":"full_suv","label":"Full-Sized SUV","examples":"Land Cruiser, Patrol","basic":310,"igc":385,"soft99":820},{"id":"pickup","label":"Pick-Up","examples":"Hilux, Ranger, Strada","basic":300,"igc":385,"soft99":800},{"id":"van","label":"Van","examples":"Hiace, Urvan, Starex","basic":360,"igc":450,"soft99":1000},{"id":"moto_regular","label":"Motorcycle (Regular)","examples":"Scooter, Underbone, 110-250cc","basic":140,"igc":200,"soft99":250,"rupes":400,"graphene":3000,"isMoto":true},{"id":"moto_big","label":"Motorcycle (Big Bike)","examples":"400cc+, Sportbike, Cruiser","basic":200,"igc":250,"soft99":350,"rupes":450,"graphene":6000,"isMoto":true}];
-var DECONS = [{"id":"decon_small","name":"Premium / 8-Step Decon Wash","tierLabel":"Small","desc":"Includes double wash, asphalt removal, engine wash \u0026 spray wax","price":2000},{"id":"decon_medium","name":"Premium / 8-Step Decon Wash","tierLabel":"Medium","desc":"Includes double wash, asphalt removal, engine wash \u0026 spray wax","price":2500}];
+var VEHICLES = [{"id":"hatchback","label":"Hatchback","examples":"Wigo, Brio, Mirage","basic":180,"igc":200,"soft99":450,"extDetail":4800,"intDetail":5500,"fullDetail":10000,"graphene":11500},{"id":"sedan","label":"Sedan","examples":"Vios, City, Civic","basic":200,"igc":220,"soft99":550,"extDetail":5500,"intDetail":6500,"fullDetail":11700,"graphene":14000},{"id":"crossover","label":"Crossover","examples":"Raize, HRV, Territory","basic":225,"igc":250,"soft99":585,"extDetail":6500,"intDetail":7500,"fullDetail":13700,"graphene":16000},{"id":"mid_suv","label":"Mid-Sized SUV","examples":"CR-V, RAV4, Tucson","basic":250,"igc":290,"soft99":640,"extDetail":7500,"intDetail":8500,"fullDetail":15800,"graphene":18000},{"id":"suv","label":"SUV","examples":"Fortuner, Montero, Everest","basic":280,"igc":350,"soft99":720,"extDetail":8500,"intDetail":9500,"fullDetail":18000,"graphene":20000},{"id":"full_suv","label":"Full-Sized SUV","examples":"Land Cruiser, Patrol","basic":310,"igc":385,"soft99":820,"extDetail":9500,"intDetail":10500,"fullDetail":19500,"graphene":22000},{"id":"pickup","label":"Pick-Up","examples":"Hilux, Ranger, Strada","basic":300,"igc":385,"soft99":800,"extDetail":10000,"intDetail":7500,"fullDetail":17000,"graphene":20000},{"id":"van","label":"Van","examples":"Hiace, Urvan, Starex","basic":360,"igc":450,"soft99":1000,"extDetail":11500,"intDetail":12000,"fullDetail":23000,"graphene":25000},{"id":"moto_regular","label":"Motorcycle (Regular)","examples":"Scooter, Underbone, 110-250cc","basic":140,"igc":200,"soft99":250,"rupes":400,"graphene":3000,"isMoto":true},{"id":"moto_big","label":"Motorcycle (Big Bike)","examples":"400cc+, Sportbike, Cruiser","basic":200,"igc":250,"soft99":350,"rupes":450,"graphene":6000,"isMoto":true}];
+var DECONS = [{"id":"decon_small","name":"Premium / 8-Step Decon Wash","tierLabel":"Small","desc":"Includes double wash, asphalt removal, engine wash \u0026 spray wax","price":2000},{"id":"decon_medium","name":"Premium / 8-Step Decon Wash","tierLabel":"Medium","desc":"Includes double wash, asphalt removal, engine wash \u0026 spray wax","price":2500},{"id":"decon_large","name":"Premium / 8-Step Decon Wash","tierLabel":"Large","desc":"Includes double wash, asphalt removal, engine wash \u0026 spray wax","price":2700},{"id":"decon_xl","name":"Premium / 8-Step Decon Wash","tierLabel":"Extra Large","desc":"Includes double wash, asphalt removal, engine wash \u0026 spray wax","price":2900},{"id":"decon_van","name":"Premium / 8-Step Decon Wash","tierLabel":"Van","desc":"Includes double wash, asphalt removal, engine wash \u0026 spray wax","price":3000}];
 var OTHERS = [{"id":"bac_to_zero","name":"Bac-To-Zero","category":"Interior","note":"1 min","price":500},{"id":"glass_acid_rain","name":"Glass Acid Rain Removal","category":"Exterior","note":"","price":1200},{"id":"headlight_polish","name":"Headlight Polishing","category":"Exterior","note":"per headlight","price":500},{"id":"asphalt_removal","name":"Asphalt Removal","category":"Exterior","note":"","price":700},{"id":"black_trim","name":"Black Trim Restorer","category":"Exterior","note":"","price":500},{"id":"engine_wash","name":"Engine Wash","category":"Engine","note":"","price":700}];
 var SEL_VEH = null;
 var SEL_PKGS = {};
@@ -841,6 +849,11 @@ function applyServerPricing(p) {
           lv.soft99 = Number(sv.soft99) || lv.soft99;
           if (lv.isMoto) {
             if (sv.rupes !== undefined) lv.rupes = Number(sv.rupes) || lv.rupes;
+            if (sv.graphene !== undefined) lv.graphene = Number(sv.graphene) || lv.graphene;
+          } else {
+            if (sv.extDetail !== undefined) lv.extDetail = Number(sv.extDetail) || lv.extDetail;
+            if (sv.intDetail !== undefined) lv.intDetail = Number(sv.intDetail) || lv.intDetail;
+            if (sv.fullDetail !== undefined) lv.fullDetail = Number(sv.fullDetail) || lv.fullDetail;
             if (sv.graphene !== undefined) lv.graphene = Number(sv.graphene) || lv.graphene;
           }
         }
@@ -1422,7 +1435,7 @@ function selVeh(id) {
   renderPos();
 }
 function togPkg(id) {
-  var reqVeh = (id==="basic_wash"||id==="igc_wax"||id==="soft99_polish"||id==="moto_rupes"||id==="moto_graphene");
+  var reqVeh = (id==="basic_wash"||id==="igc_wax"||id==="soft99_polish"||id==="moto_rupes"||id==="moto_graphene"||id==="exterior_detailing"||id==="interior_detailing"||id==="full_detailing"||id==="graphene_coating");
   var v = getVeh(SEL_VEH);
   if (reqVeh && !v) {
     var pm = document.getElementById("posMsg");
@@ -1463,6 +1476,10 @@ function chosenItems() {
     if (SEL_PKGS.basic_wash) list.push({ id:"basic_wash", name:"Basic Wash ("+v.label+")", category:"Core Wash", price:v.basic });
     if (SEL_PKGS.igc_wax) list.push({ id:"igc_wax", name:"IGC Spray Wax ("+v.label+")", category:"Protection", price:v.igc });
     if (SEL_PKGS.soft99_polish) list.push({ id:"soft99_polish", name:"Soft 99 Machine Polish ("+v.label+")", category:"Detailing", price:v.soft99 });
+    if (SEL_PKGS.exterior_detailing) list.push({ id:"exterior_detailing", name:"Exterior Detailing ("+v.label+")", category:"Auto Detailing", price:v.extDetail || 4800 });
+    if (SEL_PKGS.interior_detailing) list.push({ id:"interior_detailing", name:"Interior Detailing ("+v.label+")", category:"Auto Detailing", price:v.intDetail || 5500 });
+    if (SEL_PKGS.full_detailing) list.push({ id:"full_detailing", name:"Full Detailing ("+v.label+")", category:"Auto Detailing", price:v.fullDetail || 10000 });
+    if (SEL_PKGS.graphene_coating) list.push({ id:"graphene_coating", name:"Graphene Coating ("+v.label+")", category:"Coating", price:v.graphene || 11500 });
   }
   DECONS.forEach(function(d){ if (SEL_PKGS[d.id]) list.push({ id:d.id, name:d.name+" — "+d.tierLabel, category:"Decon Wash", price:d.price }); });
   OTHERS.forEach(function(o){ if (SEL_OTH[o.id]) list.push({ id:o.id, name:o.name, category:o.category, price:o.price }); });
@@ -1521,10 +1538,31 @@ function renderPos() {
   }
   document.getElementById("pkgList").innerHTML = ph;
 
+  var detailingCard = document.getElementById("detailingCard");
   var otherCard = document.getElementById("otherCard");
   if (isMoto) {
+    if (detailingCard) detailingCard.style.display = "none";
     if (otherCard) otherCard.style.display = "none";
   } else {
+    if (detailingCard) detailingCard.style.display = "block";
+    var hdrDet = document.getElementById("hdrDetVeh");
+    if (hdrDet) hdrDet.innerHTML = v ? esc(v.label) : "Select vehicle";
+    var detPkgs = [
+      { id:"exterior_detailing", name: v ? ("Exterior Detailing (" + v.label + ")") : "Exterior Detailing", sub:"Multi-step paint correction, polish & gloss", price: v ? (v.extDetail || 4800) : null },
+      { id:"interior_detailing", name: v ? ("Interior Detailing (" + v.label + ")") : "Interior Detailing", sub:"Deep cabin, seats, carpets & sanitation", price: v ? (v.intDetail || 5500) : null },
+      { id:"full_detailing", name: v ? ("Full Detailing (" + v.label + ")") : "Full Detailing", sub:"Complete exterior & interior restoration", price: v ? (v.fullDetail || 10000) : null },
+      { id:"graphene_coating", name: v ? ("Graphene Coating (" + v.label + ")") : "Graphene Coating", sub:"Long-term graphene hydrophobic shield", price: v ? (v.graphene || 11500) : null }
+    ];
+    var dth = "";
+    detPkgs.forEach(function(p) {
+      var on = !!(SEL_PKGS[p.id] && v);
+      dth += '<button type="button" class="svcbtn'+(on?' on':'')+'" onclick="togPkg(\''+p.id+'\')">' +
+        '<div style="min-width:0;"><div style="font-size:12px;font-weight:600;">'+esc(p.name)+'</div><div style="font-size:11px;color:#9ca3af;">'+esc(p.sub)+'</div></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0;"><span class="mono" style="font-weight:700;font-size:13px;color:'+(p.price===null?'#71717a':'inherit')+';">'+(p.price!==null?peso(p.price):'&mdash;')+'</span><span class="chk">'+(on?chkSvg:'')+'</span></div></button>';
+    });
+    var detListEl = document.getElementById("detailingList");
+    if (detListEl) detListEl.innerHTML = dth;
+
     if (otherCard) otherCard.style.display = "block";
     var oh = "";
     OTHERS.forEach(function(o) {
